@@ -23,7 +23,7 @@
       
       
       <link rel="icon" href="../../../../../../_img/logo.png">
-      <meta name="generator" content="mkdocs-ProperDocs 1.6.7, mkdocs-material-9.8.2">
+      <meta name="generator" content="mkdocs-ProperDocs 1.6.7, mkdocs-material-9.8.3">
     
     
       
@@ -59,7 +59,7 @@
     
       <link rel="stylesheet" href="../../../../../../_css/mkdocstrings.css">
     
-    <script>__md_scope=new URL("../../../../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("../../../../../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
 
@@ -2411,14 +2411,14 @@ Cross-metric aggregation is not supported.</p>
 </div>
 <p>To calculate the total voltage across three electrical components in
    series with IDs 1, 2, and 3, the configuration could look like:</p>
-<div class="language-text highlight"><pre><span></span><code>```json
-{
-  microgrid_id: 42,
-  metric: DC_VOLTAGE_V,
-  aggregation_formula: &amp;#34;#1 &amp;#43; #2 &amp;#43; #3&amp;#34;
-}
-```
-</code></pre></div>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>```json
+</span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>{
+</span><span id="__span-6-3"><a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a>  microgrid_id: 42,
+</span><span id="__span-6-4"><a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a>  metric: DC_VOLTAGE_V,
+</span><span id="__span-6-5"><a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a>  aggregation_formula: &amp;#34;#1 &amp;#43; #2 &amp;#43; #3&amp;#34;
+</span><span id="__span-6-6"><a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a>}
+</span><span id="__span-6-7"><a id="__codelineno-6-7" name="__codelineno-6-7" href="#__codelineno-6-7"></a>```
+</span></code></pre></div>
 <table>
 <thead>
 <tr>
@@ -3025,39 +3025,39 @@ provided in the request, expect sequential messages in the stream.</p>
     because telemetry contributed to the interval, while the other metric
     has no value set because no measurements were observed for that metric
     during the interval. The sensor state snapshot uses its own origin time.</p>
-<div class="language-text highlight"><pre><span></span><code>```
-{
-  &amp;#34;microgrid_id&amp;#34;: 1,
-  &amp;#34;sensors&amp;#34;: [
-    {
-      &amp;#34;sensor_id&amp;#34;: 7,
-      &amp;#34;metric_samples&amp;#34;: [
-        {
-          &amp;#34;sample_time&amp;#34;: &amp;#34;2023-10-01T00:00:00Z&amp;#34;,
-          &amp;#34;metric&amp;#34;: &amp;#34;METRIC_TEMPERATURE_C&amp;#34;,
-          &amp;#34;value&amp;#34;: {
-            &amp;#34;simple_metric&amp;#34;: { &amp;#34;value&amp;#34;: 21.4 }
-          }
-        },
-        {
-          &amp;#34;sample_time&amp;#34;: &amp;#34;2023-10-01T00:00:00Z&amp;#34;,
-          &amp;#34;metric&amp;#34;: &amp;#34;METRIC_HUMIDITY_PERCENT&amp;#34;
-          // value intentionally unset: no telemetry in this interval
-        }
-      ],
-      &amp;#34;state_snapshots&amp;#34;: [
-        {
-          &amp;#34;origin_time&amp;#34;: &amp;#34;2023-10-01T00:00:12.45Z&amp;#34;,
-          &amp;#34;states&amp;#34;: [&amp;#34;SENSOR_STATE_OK&amp;#34;],
-          &amp;#34;warnings&amp;#34;: [],
-          &amp;#34;errors&amp;#34;: []
-        }
-      ]
-    }
-  ]
-}
-```
-</code></pre></div>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>```
+</span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>{
+</span><span id="__span-7-3"><a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a>  &amp;#34;microgrid_id&amp;#34;: 1,
+</span><span id="__span-7-4"><a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a>  &amp;#34;sensors&amp;#34;: [
+</span><span id="__span-7-5"><a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a>    {
+</span><span id="__span-7-6"><a id="__codelineno-7-6" name="__codelineno-7-6" href="#__codelineno-7-6"></a>      &amp;#34;sensor_id&amp;#34;: 7,
+</span><span id="__span-7-7"><a id="__codelineno-7-7" name="__codelineno-7-7" href="#__codelineno-7-7"></a>      &amp;#34;metric_samples&amp;#34;: [
+</span><span id="__span-7-8"><a id="__codelineno-7-8" name="__codelineno-7-8" href="#__codelineno-7-8"></a>        {
+</span><span id="__span-7-9"><a id="__codelineno-7-9" name="__codelineno-7-9" href="#__codelineno-7-9"></a>          &amp;#34;sample_time&amp;#34;: &amp;#34;2023-10-01T00:00:00Z&amp;#34;,
+</span><span id="__span-7-10"><a id="__codelineno-7-10" name="__codelineno-7-10" href="#__codelineno-7-10"></a>          &amp;#34;metric&amp;#34;: &amp;#34;METRIC_TEMPERATURE_C&amp;#34;,
+</span><span id="__span-7-11"><a id="__codelineno-7-11" name="__codelineno-7-11" href="#__codelineno-7-11"></a>          &amp;#34;value&amp;#34;: {
+</span><span id="__span-7-12"><a id="__codelineno-7-12" name="__codelineno-7-12" href="#__codelineno-7-12"></a>            &amp;#34;simple_metric&amp;#34;: { &amp;#34;value&amp;#34;: 21.4 }
+</span><span id="__span-7-13"><a id="__codelineno-7-13" name="__codelineno-7-13" href="#__codelineno-7-13"></a>          }
+</span><span id="__span-7-14"><a id="__codelineno-7-14" name="__codelineno-7-14" href="#__codelineno-7-14"></a>        },
+</span><span id="__span-7-15"><a id="__codelineno-7-15" name="__codelineno-7-15" href="#__codelineno-7-15"></a>        {
+</span><span id="__span-7-16"><a id="__codelineno-7-16" name="__codelineno-7-16" href="#__codelineno-7-16"></a>          &amp;#34;sample_time&amp;#34;: &amp;#34;2023-10-01T00:00:00Z&amp;#34;,
+</span><span id="__span-7-17"><a id="__codelineno-7-17" name="__codelineno-7-17" href="#__codelineno-7-17"></a>          &amp;#34;metric&amp;#34;: &amp;#34;METRIC_HUMIDITY_PERCENT&amp;#34;
+</span><span id="__span-7-18"><a id="__codelineno-7-18" name="__codelineno-7-18" href="#__codelineno-7-18"></a>          // value intentionally unset: no telemetry in this interval
+</span><span id="__span-7-19"><a id="__codelineno-7-19" name="__codelineno-7-19" href="#__codelineno-7-19"></a>        }
+</span><span id="__span-7-20"><a id="__codelineno-7-20" name="__codelineno-7-20" href="#__codelineno-7-20"></a>      ],
+</span><span id="__span-7-21"><a id="__codelineno-7-21" name="__codelineno-7-21" href="#__codelineno-7-21"></a>      &amp;#34;state_snapshots&amp;#34;: [
+</span><span id="__span-7-22"><a id="__codelineno-7-22" name="__codelineno-7-22" href="#__codelineno-7-22"></a>        {
+</span><span id="__span-7-23"><a id="__codelineno-7-23" name="__codelineno-7-23" href="#__codelineno-7-23"></a>          &amp;#34;origin_time&amp;#34;: &amp;#34;2023-10-01T00:00:12.45Z&amp;#34;,
+</span><span id="__span-7-24"><a id="__codelineno-7-24" name="__codelineno-7-24" href="#__codelineno-7-24"></a>          &amp;#34;states&amp;#34;: [&amp;#34;SENSOR_STATE_OK&amp;#34;],
+</span><span id="__span-7-25"><a id="__codelineno-7-25" name="__codelineno-7-25" href="#__codelineno-7-25"></a>          &amp;#34;warnings&amp;#34;: [],
+</span><span id="__span-7-26"><a id="__codelineno-7-26" name="__codelineno-7-26" href="#__codelineno-7-26"></a>          &amp;#34;errors&amp;#34;: []
+</span><span id="__span-7-27"><a id="__codelineno-7-27" name="__codelineno-7-27" href="#__codelineno-7-27"></a>        }
+</span><span id="__span-7-28"><a id="__codelineno-7-28" name="__codelineno-7-28" href="#__codelineno-7-28"></a>      ]
+</span><span id="__span-7-29"><a id="__codelineno-7-29" name="__codelineno-7-29" href="#__codelineno-7-29"></a>    }
+</span><span id="__span-7-30"><a id="__codelineno-7-30" name="__codelineno-7-30" href="#__codelineno-7-30"></a>  ]
+</span><span id="__span-7-31"><a id="__codelineno-7-31" name="__codelineno-7-31" href="#__codelineno-7-31"></a>}
+</span><span id="__span-7-32"><a id="__codelineno-7-32" name="__codelineno-7-32" href="#__codelineno-7-32"></a>```
+</span></code></pre></div>
 <table>
 <thead>
 <tr>
@@ -3100,22 +3100,22 @@ interval.</p>
     If the requested resampling resolution is finer than the effective
     sampling density of the telemetry, some resampling intervals may
     contain no telemetry samples.</p>
-<div class="language-text highlight"><pre><span></span><code>In such cases, the corresponding output sample will have no value
-set. The Reporting service does not interpolate, extrapolate, or carry
-values forward across intervals.
-</code></pre></div>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>In such cases, the corresponding output sample will have no value
+</span><span id="__span-8-2"><a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>set. The Reporting service does not interpolate, extrapolate, or carry
+</span><span id="__span-8-3"><a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a>values forward across intervals.
+</span></code></pre></div>
 <p>!!! note &#34;Resolution constraints&#34;
     Resampling resolutions are fixed-duration intervals expressed in
     seconds and are not calendar-aware. The service enforces an upper
     bound on the resampling resolution.</p>
-<div class="language-text highlight"><pre><span></span><code>Resolutions larger than 7 days are not supported, as they exceed the
-intended scope of fixed-duration telemetry resampling.
-
-Typical and recommended resolutions include 5 minutes, 15 minutes,
-1 hour, 1 day, and 7 days. Longer-horizon or calendar-based aggregation
-(for example monthly analysis) should be performed client-side on the
-resampled data.
-</code></pre></div>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>Resolutions larger than 7 days are not supported, as they exceed the
+</span><span id="__span-9-2"><a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a>intended scope of fixed-duration telemetry resampling.
+</span><span id="__span-9-3"><a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a>
+</span><span id="__span-9-4"><a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a>Typical and recommended resolutions include 5 minutes, 15 minutes,
+</span><span id="__span-9-5"><a id="__codelineno-9-5" name="__codelineno-9-5" href="#__codelineno-9-5"></a>1 hour, 1 day, and 7 days. Longer-horizon or calendar-based aggregation
+</span><span id="__span-9-6"><a id="__codelineno-9-6" name="__codelineno-9-6" href="#__codelineno-9-6"></a>(for example monthly analysis) should be performed client-side on the
+</span><span id="__span-9-7"><a id="__codelineno-9-7" name="__codelineno-9-7" href="#__codelineno-9-7"></a>resampled data.
+</span></code></pre></div>
 <p>!!! example &#34;Example: Downsampling from 1-second to 15-minute intervals&#34;
     The stored time series has an effective sampling resolution of Δt = 1
     second. Resampling is requested with a resolution of ΔT = 15 minutes. In
@@ -3123,39 +3123,39 @@ resampled data.
     [t, t &#43; Δt) contribute to the aggregated value for that interval. The
     timestamp of the aggregated sample is exactly t, the start of the
     interval.</p>
-<div class="language-text highlight"><pre><span></span><code>For each interval k:
-    Ik = [T0 &amp;#43; k·ΔT,  T0 &amp;#43; (k&amp;#43;1)·ΔT)
-
-The aggregated value A_k is computed using the configured aggregation
-method (see `downsampling_method`) and may additionally follow
-metric-specific semantics.
-
-For example, for instantaneous metrics the arithmetic mean is commonly
-used, while for cumulative (counter-like) metrics averaging is not
-meaningful and a representative value within the interval is used
-instead.
-
-The resampled series consists of points:
-    (t = T0 &amp;#43; k·ΔT,  value = A_k)
-</code></pre></div>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>For each interval k:
+</span><span id="__span-10-2"><a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a>    Ik = [T0 &amp;#43; k·ΔT,  T0 &amp;#43; (k&amp;#43;1)·ΔT)
+</span><span id="__span-10-3"><a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a>
+</span><span id="__span-10-4"><a id="__codelineno-10-4" name="__codelineno-10-4" href="#__codelineno-10-4"></a>The aggregated value A_k is computed using the configured aggregation
+</span><span id="__span-10-5"><a id="__codelineno-10-5" name="__codelineno-10-5" href="#__codelineno-10-5"></a>method (see `downsampling_method`) and may additionally follow
+</span><span id="__span-10-6"><a id="__codelineno-10-6" name="__codelineno-10-6" href="#__codelineno-10-6"></a>metric-specific semantics.
+</span><span id="__span-10-7"><a id="__codelineno-10-7" name="__codelineno-10-7" href="#__codelineno-10-7"></a>
+</span><span id="__span-10-8"><a id="__codelineno-10-8" name="__codelineno-10-8" href="#__codelineno-10-8"></a>For example, for instantaneous metrics the arithmetic mean is commonly
+</span><span id="__span-10-9"><a id="__codelineno-10-9" name="__codelineno-10-9" href="#__codelineno-10-9"></a>used, while for cumulative (counter-like) metrics averaging is not
+</span><span id="__span-10-10"><a id="__codelineno-10-10" name="__codelineno-10-10" href="#__codelineno-10-10"></a>meaningful and a representative value within the interval is used
+</span><span id="__span-10-11"><a id="__codelineno-10-11" name="__codelineno-10-11" href="#__codelineno-10-11"></a>instead.
+</span><span id="__span-10-12"><a id="__codelineno-10-12" name="__codelineno-10-12" href="#__codelineno-10-12"></a>
+</span><span id="__span-10-13"><a id="__codelineno-10-13" name="__codelineno-10-13" href="#__codelineno-10-13"></a>The resampled series consists of points:
+</span><span id="__span-10-14"><a id="__codelineno-10-14" name="__codelineno-10-14" href="#__codelineno-10-14"></a>    (t = T0 &amp;#43; k·ΔT,  value = A_k)
+</span></code></pre></div>
 <p>!!! note &#34;Real-time streams&#34;
     For open-ended streams, resampling windows advance according to
     wall-clock time. Window emission is time-driven, not event-driven.</p>
-<div class="language-text highlight"><pre><span></span><code>The service does not provide a fixed guarantee for when an interval’s
-sample will be emitted. In particular, delivery latency may vary due to
-buffering, transport delays, upstream batching, scheduling, or load.
-Clients MUST NOT rely on sample arrival time to infer measurement time
-or completeness.
-
-Because telemetry samples may arrive late, an interval MAY be emitted
-before all telemetry for that interval has arrived. In consequence, a
-resampling interval that has already been emitted MAY be re-emitted
-later with an updated value when additional samples for that interval
-arrive.
-
-Clients MUST be able to handle interval updates (upserts) and MUST NOT
-assume that emitted intervals are final.
-</code></pre></div>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>The service does not provide a fixed guarantee for when an interval’s
+</span><span id="__span-11-2"><a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a>sample will be emitted. In particular, delivery latency may vary due to
+</span><span id="__span-11-3"><a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a>buffering, transport delays, upstream batching, scheduling, or load.
+</span><span id="__span-11-4"><a id="__codelineno-11-4" name="__codelineno-11-4" href="#__codelineno-11-4"></a>Clients MUST NOT rely on sample arrival time to infer measurement time
+</span><span id="__span-11-5"><a id="__codelineno-11-5" name="__codelineno-11-5" href="#__codelineno-11-5"></a>or completeness.
+</span><span id="__span-11-6"><a id="__codelineno-11-6" name="__codelineno-11-6" href="#__codelineno-11-6"></a>
+</span><span id="__span-11-7"><a id="__codelineno-11-7" name="__codelineno-11-7" href="#__codelineno-11-7"></a>Because telemetry samples may arrive late, an interval MAY be emitted
+</span><span id="__span-11-8"><a id="__codelineno-11-8" name="__codelineno-11-8" href="#__codelineno-11-8"></a>before all telemetry for that interval has arrived. In consequence, a
+</span><span id="__span-11-9"><a id="__codelineno-11-9" name="__codelineno-11-9" href="#__codelineno-11-9"></a>resampling interval that has already been emitted MAY be re-emitted
+</span><span id="__span-11-10"><a id="__codelineno-11-10" name="__codelineno-11-10" href="#__codelineno-11-10"></a>later with an updated value when additional samples for that interval
+</span><span id="__span-11-11"><a id="__codelineno-11-11" name="__codelineno-11-11" href="#__codelineno-11-11"></a>arrive.
+</span><span id="__span-11-12"><a id="__codelineno-11-12" name="__codelineno-11-12" href="#__codelineno-11-12"></a>
+</span><span id="__span-11-13"><a id="__codelineno-11-13" name="__codelineno-11-13" href="#__codelineno-11-13"></a>Clients MUST be able to handle interval updates (upserts) and MUST NOT
+</span><span id="__span-11-14"><a id="__codelineno-11-14" name="__codelineno-11-14" href="#__codelineno-11-14"></a>assume that emitted intervals are final.
+</span></code></pre></div>
 <table>
 <thead>
 <tr>
@@ -3391,8 +3391,8 @@ resolution without modification.</p>
 <li>Time windows and stream lifecycle</li>
 </ol>
 <p>All time filtering follows a left-closed, right-open interval convention:</p>
-<div class="language-text highlight"><pre><span></span><code>[start_time, end_time)
-</code></pre></div>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-12-1"><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a>[start_time, end_time)
+</span></code></pre></div>
 <p>A bounded time window results in a finite stream that closes automatically
 once all matching samples have been emitted.</p>
 <p>An unbounded time window (i.e. no end_time) results in a stream that may
